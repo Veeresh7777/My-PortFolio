@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Portfolio Design System - Modern Dark Theme */
+
+@layer base {
+  :root {
+    /* Dark Portfolio Theme */
+    --background: 215 25% 8%;
+    --foreground: 0 0% 95%;
+    
+    --card: 215 25% 10%;
+    --card-foreground: 0 0% 95%;
+    
+    --primary: 195 100% 65%;
+    --primary-foreground: 215 25% 8%;
+    
+    --secondary: 25 85% 60%;
+    --secondary-foreground: 215 25% 8%;
+    
+    --accent: 195 100% 65%;
+    --accent-foreground: 215 25% 8%;
+    
+    --muted: 215 20% 15%;
+    --muted-foreground: 0 0% 65%;
+    
+    --border: 215 20% 20%;
+    --input: 215 20% 15%;
+    --ring: 195 100% 65%;
+    
+    /* Portfolio specific colors */
+    --hero-bg: 215 25% 8%;
+    --section-bg: 215 25% 9%;
+    --highlight: 195 100% 65%;
+    --text-primary: 0 0% 95%;
+    --text-secondary: 0 0% 75%;
+    --text-muted: 0 0% 55%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(195 100% 65%), hsl(200 100% 70%));
+    --gradient-secondary: linear-gradient(135deg, hsl(25 85% 60%), hsl(30 90% 65%));
+    --gradient-hero: linear-gradient(135deg, hsl(215 25% 8%), hsl(215 30% 12%));
+    
+    /* Shadows */
+    --shadow-card: 0 4px 20px hsla(0 0% 0% / 0.3);
+    --shadow-glow: 0 0 40px hsla(195 100% 65% / 0.2);
+    
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-inter;
+    background: hsl(var(--hero-bg));
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 py-20;
+  }
+  
+  .card-portfolio {
+    @apply bg-card border border-border rounded-lg p-6 shadow-[var(--shadow-card)] backdrop-blur-sm;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-[hsl(var(--highlight))] to-[hsl(200_100%_70%)] bg-clip-text text-transparent;
+  }
+  
+  .btn-primary {
+    @apply bg-[hsl(var(--highlight))] text-[hsl(var(--primary-foreground))] hover:shadow-[var(--shadow-glow)] transition-all duration-300;
+  }
+  
+  .btn-secondary {
+    @apply bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))] hover:shadow-[0_0_20px_hsla(25_85%_60%/0.3)] transition-all duration-300;
+  }
+  
+  .animate-fade-in {
+    @apply opacity-0 translate-y-6;
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .animate-delay-200 {
+    animation-delay: 0.2s;
+  }
+  
+  .animate-delay-400 {
+    animation-delay: 0.4s;
+  }
+  
+  .animate-delay-600 {
+    animation-delay: 0.6s;
+  }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
